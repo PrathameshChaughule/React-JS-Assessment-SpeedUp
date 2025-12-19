@@ -1,0 +1,321 @@
+# React JS – Assessment
+
+🔹 Hooks
+
+1️⃣ Write the syntax of **`useState`** to create a state variable `count` with initial value `0`.
+
+=> const [count, setCount] = useState(0)
+
+2️⃣ Write the syntax of **`useEffect`** that runs **only once** when the component loads.
+
+=> useEffect(()=>{
+
+    },[])
+
+3️⃣ Write the syntax of **`useEffect`** that runs whenever the state variable `count` changes.
+
+=> useEffect(()=>{
+
+    },[count])
+
+4️⃣ Write the syntax to **update state using previous value** of `count`.
+
+=> const [count, setCount] = useState(12)
+    setCount(count + 5)
+
+5️⃣ Write the syntax to **import `useState` and `useEffect`** from React.
+
+=> import {useEffect, useState} from 'react'
+
+---
+
+## 🔹 Lifecycle Conversion (Class → Functional)
+
+6️⃣ Write the **functional component syntax** that works like
+
+`componentDidMount`.
+
+=> useEffect(()=>{
+
+    },[])
+
+7️⃣ Write the **cleanup syntax** in `useEffect` (similar to `componentWillUnmount`).
+
+=> useEffect(()=>{
+        return ()=>{
+
+        }
+    },[])
+
+---
+
+## 🔹 Functional
+
+8️⃣ Write a **basic functional component** named `Home` that displays
+
+`Welcome to React`.
+
+=> const Home = () =>{
+        return(
+            <h1>Welcome to React</h1>
+        )
+    }
+
+9️⃣ Write the syntax to **export a functional component as default**.
+
+=> export default Home
+
+🔟 Write the syntax to **return JSX** from a functional component.
+
+=> return(
+        <>
+            <h1></h1>
+        </>
+    )
+
+---
+
+## 🔹 JSX Syntax
+
+1️⃣1️⃣ Write the syntax to **render a JavaScript variable `name` inside JSX**.
+
+=> <h1>{name}</h1>
+
+1️⃣2️⃣ Write the syntax to **apply a CSS class `container` in JSX**.
+
+=> <div className="container">
+    
+    </div>
+
+1️⃣3️⃣ Write the syntax to **render multiple elements using Fragment**.
+
+=> <React.Fragment>
+        <h1></h1>
+        <h2></h2>
+        <h3></h3>
+        <h4></h4>
+        <h5></h5>
+        <h6></h6>
+    </React.Fragment>
+
+---
+
+## 🔹 Routing – React Router v6
+
+1️⃣4️⃣ Write the syntax to **wrap an app with `BrowserRouter`**.
+
+=> <BrowserRouter>
+        <Routes>
+            <Route path="/home" element={<Home/>}/>
+        </Routes>
+    </BrowserRouter>
+
+1️⃣5️⃣ Write the syntax to **define routes using `Routes` and `Route`** for:
+
+- `/` → Home component
+- `/about` → About component
+
+=> <Routes>
+        <Route path="/home" element={<Home/>}/>
+        <Route path="/about" element={<About/>}/>
+    </Routes>
+
+1️⃣6️⃣ Write the syntax to **create a dynamic route** for student id
+
+(`/student/:id`).
+
+=> <Route path="/student/:id" element={<Student />}/>
+
+1️⃣7️⃣ Write the syntax to **navigate using `Link`** to `/dashboard`.
+
+=> <Link to="/dashboard"/>
+
+1️⃣8️⃣ Write the syntax to **get URL parameter `id` using `useParams`**.
+
+=> const para = useParams()
+    console.log(para.id)
+
+---
+
+## 🔹 Conditional Rendering
+
+1️⃣9️⃣ Write the syntax to **conditionally render `Dashboard` component** when `isLoggedIn` is true.
+
+=> {isLoggedIn === true && <Dashboard />}
+
+---
+
+## 🔹 Bonus
+
+2️⃣0️⃣ Write the syntax of a **404 Page Not Found route**.
+
+=> <Route path="*" element={<PageNotFound />}
+
+### MCQ
+
+**1️⃣**
+
+`const [count, setCount] = React.useState(5);
+console.log(count);`
+
+=> 5
+
+**2️⃣**
+
+`const [num, setNum] = React.useState(10);
+setNum(num + 5);
+console.log(num);`
+
+=> 15
+
+**3️⃣**
+
+`const [count, setCount] = React.useState(0);
+setCount(count + 1);
+setCount(count + 1);
+console.log(count);`
+
+=> 2
+
+**4️⃣**
+
+`const [count, setCount] = React.useState(0);
+setCount(prev => prev + 1);
+setCount(prev => prev + 1);
+console.log(count);`
+
+=> 0
+
+**5️⃣**
+
+`const [isOn, setIsOn] = React.useState(false);
+setIsOn(!isOn);
+console.log(isOn);`
+
+=> true
+
+**6️⃣**
+
+`React.useEffect(() => {
+  console.log("Hello React");
+}, []);`
+
+=> Hello React
+
+**7️⃣**
+
+`React.useEffect(() => {
+  console.log("Learning Hooks");
+});`
+
+=> Learning Hooks
+
+**8️⃣**
+
+`const [value, setValue] = React.useState(1);
+
+React.useEffect(() => {
+  console.log(value);
+}, [value]);
+
+setValue(5);`
+
+=> 5
+
+**9️⃣**
+
+`const [arr, setArr] = React.useState([1, 2, 3, 4]);
+console.log(arr.length);`
+
+=> 4
+
+**🔟**
+
+`const numbers = [1, 2, 3];
+numbers.map(n => <p>{n * 2}</p>);`
+
+=>  2
+    4
+    6
+
+**1️⃣1️⃣**
+
+`const isLoggedIn = true;
+return <h1>{isLoggedIn && "Welcome User"}</h1>;`
+
+=> Welcome User
+
+**1️⃣2️⃣**
+
+`const age = 16;
+return <h1>{age >= 18 ? "Adult" : "Minor"}</h1>;`
+
+=> Minor
+
+**1️⃣3️⃣**
+
+`// URL: /student/10
+const { id } = useParams();
+console.log(id);`
+
+=> 10
+
+**1️⃣4️⃣**
+
+`const students = [
+  { id: 1, name: "Amit" },
+  { id: 2, name: "Neha" }
+];
+
+const result = students.find(s => s.id === 2);
+console.log(result.name);`
+
+=> Neha
+
+**1️⃣5️⃣**
+
+`const [user, setUser] = React.useState({ name: "Ravi", age: 21 });
+console.log(user.age);`
+
+=> 21
+
+**1️⃣6️⃣**
+
+`const [user, setUser] = React.useState({ name: "Ravi", age: 21 });
+setUser({ ...user, age: 22 });
+console.log(user.age);`
+
+=> 22
+
+**1️⃣7️⃣**
+
+`<Route path="/about" element={<About />} />`
+
+=> When click on <Link to="/about">About</Link> go to on path "/about" and component <About />
+
+**1️⃣8️⃣**
+
+`<Link to="/dashboard">Dashboard</Link>`
+
+=> <Dashboard />
+
+**1️⃣9️⃣**
+
+`React.useEffect(() => {
+  console.log("Mounted");
+  return () => console.log("Unmounted");
+}, []);`
+
+=>  Mounted
+
+**2️⃣0️⃣**
+
+`let x = 10;
+const [y, setY] = React.useState(10);
+
+x = 20;
+setY(20);
+
+console.log(x, y);`
+
+=> 20, 20
