@@ -10,7 +10,10 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/studentList" element={<StudentList />} />
-          <Route path="/studentDetails" element={<StudentDetails />} />
+          <Route
+            path="/studentDetails/:name/:course/:age"
+            element={<StudentDetails />}
+          />
         </Routes>
       </BrowserRouter>
     </>
